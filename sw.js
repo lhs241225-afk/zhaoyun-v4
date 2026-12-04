@@ -1,4 +1,4 @@
-const CACHE='zhao-v4-275',FILES=['./','./index.html','./game.js?v=275','./audio.js?v=275','./manifest.webmanifest','./icon-192.png?v=275','./icon-512.png?v=275'];
+const CACHE='zhao-v4-280',FILES=['./','./index.html','./game.js?v=280','./audio.js?v=280','./manifest.webmanifest','./icon-192.png?v=280','./icon-512.png?v=280'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('zhao-v4-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return; e.respondWith((async()=>{const c=await caches.open(CACHE);if(e.request.mode==='navigate'){try{const r=await fetch(e.request,{cache:'no-store'});if(r.ok)return r;}catch{}return await c.match('./index.html')||Response.error();}return await c.match(e.request)||fetch(e.request);})());});
